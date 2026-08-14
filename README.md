@@ -1,6 +1,8 @@
-# RAG OpenCV Chatbot
+# RAG Chatbot: OpenCV AI Assistant
 
-A Retrieval-Augmented Generation (RAG) chatbot that answers questions about OpenCV using a local knowledge base and a Large Language Model (LLM).
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://rag-opencv.streamlit.app)
+
+A Retrieval-Augmented Generation (RAG) chatbot that answers questions about OpenCV using a dedicated knowledge base and a Large Language Model (LLM).
 
 The application retrieves relevant information from an OpenCV knowledge base and uses the retrieved context to generate accurate and context-aware answers. The chatbot is implemented using Python, LlamaIndex, and Streamlit.
 
