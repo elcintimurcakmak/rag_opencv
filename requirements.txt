@@ -1,0 +1,8 @@
+streamlit
+python-dotenv
+torch
+transformers
+sentence-transformers
+llama-index-core
+llama-index-llms-groq
+llama-index-embeddings-huggingface

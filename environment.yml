@@ -1,0 +1,26 @@
+name: rag
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - requests
+  - python-dotenv
+  - pydantic
+  - tqdm
+  - click
+  - rich
+  - certifi
+  - cryptography
+
+  - pip:
+      - streamlit
+      - torch
+      - transformers
+      - sentence-transformers
+      - llama-index-core
+      - llama-index-llms-groq
+      - llama-index-embeddings-huggingface

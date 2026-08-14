@@ -1,0 +1,267 @@
+Python OpenCV Cheatsheet (TutorialsPoint)
+Basics and Installation
+OpenCV is an open-source computer vision library used for image and video processing.
+Installation and Import
+Installation Command: pip install opencv-python
+Import Library: import cv2
+
+Reading and Displaying Images
+import cv2
+
+Read an image from file (Default color format is BGR)
+image = cv2.imread("image.jpg")
+
+Display the image in a window
+cv2.imshow("Image Window", image)
+
+Wait for a key press and close all windows
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+Saving Images
+import cv2
+
+image = cv2.imread("input.jpg")
+
+Save the processed image to disk
+cv2.imwrite("output.jpg", image)
+
+Reading and Playing Videos
+import cv2
+
+Open video file (Use 0 for webcam)
+cap = cv2.VideoCapture("video.mp4")
+
+while cap.isOpened():
+ret, frame = cap.read()
+if not ret:
+break
+cv2.imshow("Video Stream", frame)
+if cv2.waitKey(25) & 0xFF == ord('q'):
+break
+
+cap.release()
+cv2.destroyAllWindows()
+Image Processing and Manipulation
+Resizing Images
+import cv2
+
+image = cv2.imread("image.jpg")
+
+Set width and height in pixels
+resized_image = cv2.resize(image, (800, 600))
+
+Color Space Conversion
+import cv2
+
+image = cv2.imread("image.jpg")
+
+Convert BGR color format to Grayscale
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+Convert BGR format to HSV color space
+hsv_image = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+
+Image Thresholding
+Thresholding separates an image into binary (black and white) regions based on pixel intensity.
+import cv2
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+Values above 127 are set to 255 (white)
+_, thresh = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
+
+Blurring and Smoothing
+Used to reduce noise in an image.
+import cv2
+
+Gaussian Blur filter
+gaussian_blur = cv2.GaussianBlur(image, (5, 5), 0)
+
+Median Blur filter (Ideal for salt-and-pepper noise)
+median_blur = cv2.medianBlur(image, 5)
+
+Edge Detection (Canny)
+import cv2
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+Canny edge detection algorithm (threshold1, threshold2)
+edges = cv2.Canny(gray, 100, 200)
+
+Bitwise Operations
+AND, OR, NOT, XOR operations are used for masking and image combining.
+import cv2
+
+Bitwise AND operation on two images
+bitwise_and = cv2.bitwise_and(img1, img2)
+bitwise_or = cv2.bitwise_or(img1, img2)
+bitwise_not = cv2.bitwise_not(img1)
+
+Histograms and Histogram Equalization
+import cv2
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+Calculate histogram
+hist = cv2.calcHist([gray], [0], None, [256], [0, 256])
+
+Histogram Equalization for contrast enhancement
+equalized = cv2.equalizeHist(gray)
+Geometric Transformations
+Image Rotation
+import cv2
+
+(h, w) = image.shape[:2]
+center = (w // 2, h // 2)
+
+Create 45-degree rotation matrix
+M = cv2.getRotationMatrix2D(center, 45, 1.0)
+rotated = cv2.warpAffine(image, M, (w, h))
+
+Image Translation (Shifting)
+import numpy as np
+import cv2
+
+Shift matrix for 50px right on X-axis, 100px down on Y-axis
+M = np.float32([[1, 0, 50], [0, 1, 100]])
+shifted = cv2.warpAffine(image, M, (image.shape[1], image.shape[0]))
+
+Perspective Transformation
+import numpy as np
+import cv2
+
+pts1 = np.float32([[56,65],[368,52],[28,387],[389,390]])
+pts2 = np.float32([[0,0],[300,0],[0,300],[300,300]])
+
+M = cv2.getPerspectiveTransform(pts1, pts2)
+perspective = cv2.warpPerspective(image, M, (300,300))
+Drawing and Annotations
+import cv2
+
+Draw a line (start, end, BGR color, thickness)
+cv2.line(image, (0,0), (200,200), (255, 0, 0), 5)
+
+Draw a rectangle (top-left, bottom-right, BGR color, thickness)
+cv2.rectangle(image, (50, 50), (200, 200), (0, 255, 0), 3)
+
+Draw a circle (center, radius, BGR color, thickness)
+cv2.circle(image, (100, 100), 50, (0, 0, 255), -1)
+
+Write Text
+cv2.putText(image, 'OpenCV Text', (10, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
+Contours and Object Detection
+Finding and Drawing Contours
+import cv2
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+_, thresh = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
+
+Find contours
+contours, _ = cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
+
+Draw all found contours in green
+cv2.drawContours(image, contours, -1, (0, 255, 0), 2)
+
+Convex Hull and Polygon Approximation
+import cv2
+
+for cnt in contours:
+# Contour approximation / Polygon fitting
+epsilon = 0.01 * cv2.arcLength(cnt, True)
+approx = cv2.approxPolyDP(cnt, epsilon, True)
+
+# Calculate Convex Hull
+hull = cv2.convexHull(cnt)
+Hough Transform for Lines and Circles
+import cv2
+import numpy as np
+
+Hough Line Detection
+edges = cv2.Canny(gray, 50, 150)
+lines = cv2.HoughLines(edges, 1, np.pi/180, 200)
+
+Hough Circle Detection
+circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, 1, 20, param1=50, param2=30, minRadius=0, maxRadius=0)
+
+Face Detection with Haar Cascades
+import cv2
+
+Load pre-trained Haar Cascade model
+face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5)
+
+for (x, y, w, h) in faces:
+cv2.rectangle(image, (x, y), (x+w, y+h), (255, 0, 0), 2)
+Feature Detection and Tracking
+Corner Detection (Harris / Shi-Tomasi)
+import cv2
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+Shi-Tomasi Corner Detection
+corners = cv2.goodFeaturesToTrack(gray, maxCorners=25, qualityLevel=0.01, minDistance=10)
+
+Real-Time Object Tracking
+import cv2
+
+Create tracker instance (CSRT or KCF)
+tracker = cv2.TrackerCSRT_create()
+Advanced Segmentation
+Watershed Algorithm
+Treats the image as a topographic map to segment touching or overlapping objects.
+import cv2
+
+Watershed algorithm works with predefined markers
+cv2.watershed(image, markers)
+
+
+
+
+
+Image Segmentation with Watershed Algorithm (OpenCV Python Tutorial)
+
+Goal
+- Understand the concept of the Watershed Algorithm.
+- Learn how to use marker-based Watershed segmentation to separate touching or overlapping objects.
+
+Theory
+Any grayscale image can be viewed as a topographic surface where high intensity denotes peaks and hills while low intensity denotes valleys. You start filling every isolated valley (local minima) with different colored water (labels). As the water rises, depending on the peaks (gradients) nearby, water from different valleys with different colors will start to merge. To avoid this, you build barriers in the locations where water merges. You continue the work of filling water and building barriers until all peaks are under water. Then the barriers you created give you the segmentation result. This is the philosophy behind Watershed.
+
+However, traditional Watershed algorithm causes oversegmentation due to noise or any other irregularities in the image. OpenCV implements a marker-based Watershed algorithm where you specify which valley points are to be merged and which are not. You give explicit markers for known foreground and background regions.
+
+Algorithm Steps & Code Implementation
+
+1. Image Preprocessing & Thresholding
+Convert the input image to grayscale and apply thresholding (such as Otsu's binarization) to convert it into a binary image.
+
+2. Noise Removal (Morphological Operations)
+Apply morphological opening (erosion followed by dilation) using cv2.morphologyEx() with cv2.MORPH_OPEN to remove small white noise in the background.
+
+3. Finding Sure Background Area
+Apply dilation using cv2.dilate() on the thresholded image. Dilation expands the boundary of foreground objects, so the region that remains zero is guaranteed to be sure background.
+
+4. Finding Sure Foreground Area (Distance Transform)
+When objects are touching each other, simple thresholding cannot separate them.
+- Apply Distance Transform using cv2.distanceTransform(src, distanceType, maskSize). This calculates the distance from every binary pixel to the nearest zero-pixel (background).
+- Apply a threshold to the distance transform output to extract only the central peaks of the objects, which represent the sure foreground area.
+
+5. Finding Unknown Region
+Subtract the sure foreground area from the sure background area using cv2.subtract() to identify the unknown region (the boundaries and overlapping areas where it is unclear whether it is background or foreground).
+
+6. Marker Labelling
+- Use cv2.connectedComponents() on the sure foreground image to label known regions with positive integers.
+- Add 1 to all labels so that the sure background becomes label 1 (instead of 0).
+- Set the unknown region pixels to label 0 in the markers array.
+
+7. Applying Watershed Algorithm
+- Call cv2.watershed(image, markers).
+- OpenCV modifies the markers array in-place. The boundary lines between segmented regions (watershed lines) are marked with -1.
+- Draw or highlight the boundaries on the original image where markers == -1.
+
+Key OpenCV Functions Used in Watershed
+- cv2.distanceTransform(src, distanceType, maskSize): Calculates the distance to the closest zero pixel for each pixel of the source image.
+- cv2.connectedComponents(image): Computes the connected components labeled image of a boolean image.
+- cv2.watershed(image, markers): Performs a marker-based image segmentation using the watershed algorithm.
