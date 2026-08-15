@@ -41,7 +41,7 @@ CHUNK_OVERLAP: int = 50
 
 
 # --- Chat Memory Configuration ---
-CHAT_MEMORY_TOKEN_LIMIT: int = 3900
+CHAT_MEMORY_TOKEN_LIMIT: int = 1500
 
 
 # --- Persistent Storage Paths (using pathlib for robust path handling) ---
