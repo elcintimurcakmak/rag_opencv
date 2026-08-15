@@ -127,7 +127,7 @@ def get_chat_engine(
 
     # Assemble the RAG chat engine
     chat_engine: BaseChatEngine = vector_index.as_chat_engine(
-        memory=memory,
+        chat_mode="context",
         llm=llm,
         system_prompt=LLM_SYSTEM_PROMPT,
         similarity_top_k=SIMILARITY_TOP_K,
